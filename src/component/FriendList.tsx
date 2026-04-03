@@ -1,14 +1,19 @@
 import type { FriendType } from "../App";
 import FriendItem from "./FriendItem";
 
-export default function FriendList({ friends }: { friends: FriendType[] }) {
+type FriendListProps = {
+  onDelete: (id: number) => void;
+  friends: FriendType[];
+};
+
+export default function FriendList({ friends, onDelete }: FriendListProps) {
   return (
     <div>
       <h3>Friend list</h3>
       {friends.length > 0 ? (
         <ul>
           {friends.map((friend) => (
-            <FriendItem key={friend.id} friend={friend} />
+            <FriendItem key={friend.id} friend={friend} onDelete={onDelete} />
           ))}
         </ul>
       ) : (

@@ -1,10 +1,15 @@
 import type { FriendType } from "../App";
 
-export default function FriendItem({ friend }: { friend: FriendType }) {
+export type FriendItemProps = {
+  onDelete: (id: number) => void;
+  friend: FriendType;
+};
+
+export default function FriendItem({ friend, onDelete }: FriendItemProps) {
   return (
     <li>
       {friend.name}-{friend.age}
-      <button>remove</button>
+      <button onClick={() => onDelete(friend.id)}>Remove</button>
     </li>
   );
 }

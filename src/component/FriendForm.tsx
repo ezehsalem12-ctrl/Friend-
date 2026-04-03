@@ -28,7 +28,7 @@ export default function FriendForm({ onadd }: FriendFormProps) {
       age: Number(age),
     };
 
-    //
+    // call the function to add new friend
     onadd(newFriend);
 
     // empty the name input after typing
@@ -38,7 +38,7 @@ export default function FriendForm({ onadd }: FriendFormProps) {
 
   return (
     <div>
-      <h3>Friend Form</h3>
+      <h3>Friends Form</h3>
       <form onSubmit={handleSumbit}>
         <label>
           Name:

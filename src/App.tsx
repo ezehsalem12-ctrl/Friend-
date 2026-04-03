@@ -16,9 +16,14 @@ export default function App() {
     setFriends((prev) => [...prev, friend]);
   }
 
+//   function to delete friends
+  function deleteFriend(id: number) {
+    setFriends((prev) => prev.filter((friend) => friend.id !== id));
+  }
+
   return (
     <div>
-      <FriendList friends={friends} />
+      <FriendList friends={friends} onDelete={deleteFriend} />
       <FriendForm onadd={addFriend} />
     </div>
   );
